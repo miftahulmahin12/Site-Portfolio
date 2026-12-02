@@ -1,0 +1,3102 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miftahul Mahin — Software Engineer, Interactive Web Developer &amp; Nexbion Co-Founder</title>
+  <meta name="description" content="Portfolio of Miftahul Islam Mahin — Software Engineering undergraduate at DIU, Co-Founder of Nexbion, and builder of zero-dependency web applications, interactive interfaces, and practical digital tools." />
+  <meta name="author" content="Miftahul Islam Mahin" />
+  <meta name="theme-color" content="#252422" />
+  <meta property="og:title" content="Miftahul Mahin — Software Engineer & Interactive Web Developer" />
+  <meta property="og:description" content="Building zero-dependency web applications, interactive interfaces, and practical digital tools engineered for speed, clarity, and real-world utility." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://miftahulmahin.netlify.app/" />
+
+  <!-- Embedded SVG Favicon (MM Monogram in Brand Palette) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23252422'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23EB5E28' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFCF2' font-family='monospace' font-weight='700' font-size='26' letter-spacing='-1'%3EMM%3C/text%3E%3C/svg%3E" />
+
+  <!-- Optional Editorial Typography with Zero-Dependency System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BRAND PALETTE
+       ========================================================================== */
+    :root {
+      --bg-canvas: #252422;       /* Charcoal Ink — Primary Canvas & Deep Backdrop */
+      --bg-elevated: #2e2c29;     /* Calibrated Mid-Slate Surface */
+      --bg-surface: #403d39;      /* Warm Slate — Elevated Surface & Card Container */
+      --text-primary: #fffcf2;    /* Alabaster Cream — Primary High-Contrast Text */
+      --text-secondary: #ccc5b9;  /* Warm Sand — Secondary Muted Text & Hairlines */
+      --accent: #eb5e28;          /* Flame Orange — Primary Interactive Accent & CTAs */
+      --accent-hover: #f26d39;
+      --accent-soft: rgba(235, 94, 40, 0.14);
+      --accent-glow: rgba(235, 94, 40, 0.28);
+
+      --border-hairline: rgba(204, 197, 185, 0.14);
+      --border-strong: rgba(204, 197, 185, 0.28);
+      --inner-highlight: inset 0 1px 0 rgba(255, 252, 242, 0.07);
+      --shadow-card: 0 14px 34px -12px rgba(10, 9, 8, 0.55), 0 2px 6px rgba(10, 9, 8, 0.35);
+
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-tactile: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --container-max: 1180px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE LAYER
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Subtle Tactile Architectural Paper/Slate Grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--text-primary);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       3. PROCEDURAL CANVAS BACKDROP
+       ========================================================================== */
+    #topo-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION BAR
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(37, 36, 34, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-size: 1.05rem;
+    }
+
+    .monogram-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--inner-highlight);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s var(--ease-spring), transform 0.25s var(--ease-tactile);
+    }
+
+    .monogram-box::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: var(--accent);
+    }
+
+    .brand-mark:hover .monogram-box {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+      background: rgba(255, 252, 242, 0.05);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cmd-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--inner-highlight);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.18s var(--ease-tactile);
+    }
+
+    .cmd-trigger:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .cmd-trigger:active {
+      transform: scale(0.98);
+    }
+
+    .kbd-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(37, 36, 34, 0.9);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       5. TACTILE BUTTONS (fx-button)
+       ========================================================================== */
+    .fx-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition:
+        transform 0.22s var(--ease-tactile),
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .fx-button:active {
+      transform: scale(0.975);
+    }
+
+    .fx-button-primary {
+      background: var(--accent);
+      color: #1c1917;
+      box-shadow: 0 8px 22px -6px rgba(235, 94, 40, 0.52), inset 0 1px 0 rgba(255, 252, 242, 0.35);
+    }
+
+    .fx-button-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1.5px);
+      box-shadow: 0 12px 28px -6px rgba(235, 94, 40, 0.62), inset 0 1px 0 rgba(255, 252, 242, 0.45);
+    }
+
+    .fx-button-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      box-shadow: var(--inner-highlight);
+    }
+
+    .fx-button-secondary:hover {
+      background: var(--bg-surface);
+      border-color: rgba(255, 252, 242, 0.32);
+      transform: translateY(-1.5px);
+    }
+
+    .fx-button-sm {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    /* ==========================================================================
+       6. CURSOR-TRACKING SPOTLIGHT SURFACES (fx-spotlight / fx-feature-card)
+       ========================================================================== */
+    .fx-spotlight {
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+      position: relative;
+      background: linear-gradient(180deg, rgba(64, 61, 57, 0.46) 0%, rgba(46, 44, 41, 0.72) 100%);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      box-shadow: var(--inner-highlight), var(--shadow-card);
+      overflow: hidden;
+      transition: border-color 0.28s var(--ease-spring), transform 0.28s var(--ease-spring);
+    }
+
+    .fx-spotlight::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        480px circle at var(--mouse-x) var(--mouse-y),
+        rgba(235, 94, 40, 0.13),
+        rgba(255, 252, 242, 0.03) 42%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.32s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .fx-spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        340px circle at var(--mouse-x) var(--mouse-y),
+        rgba(235, 94, 40, 0.65),
+        rgba(204, 197, 185, 0.12) 55%,
+        transparent 80%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.32s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .fx-spotlight:hover::before,
+    .fx-spotlight:hover::after {
+      opacity: 1;
+    }
+
+    .fx-spotlight > * {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* ==========================================================================
+       7. HERO SECTION & ARCHITECTURAL IDENTITY CARD
+       ========================================================================== */
+    .hero-section {
+      padding: 72px 0 64px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(64, 61, 57, 0.55);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--inner-highlight);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(235, 94, 40, 0.7);
+      animation: pulseRing 2.2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(235, 94, 40, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(235, 94, 40, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(235, 94, 40, 0); }
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.55rem, 5.2vw, 4.25rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.038em;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .hero-title .accent-word {
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: 1.12rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      max-width: 60ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-item svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Architectural Portrait Dossier Card */
+    .dossier-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dossier-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .portrait-stage {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #35322e 0%, #252422 100%);
+      border: 1px solid var(--border-strong);
+      aspect-ratio: 4 / 4.3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Real photo — embedded as a base64 data URI, no external file needed */
+    .portrait-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 12%;
+      display: block;
+    }
+
+    /* Soft bottom fade so overlay tags stay legible on the white photo */
+    .portrait-stage::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 34%;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(37, 36, 34, 0.55), transparent);
+    }
+
+    .portrait-corner-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(37, 36, 34, 0.84);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-primary);
+    }
+
+    .portrait-handle-tag {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 3;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(37, 36, 34, 0.88);
+      border: 1px solid rgba(235, 94, 40, 0.45);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+
+    .dossier-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .spec-cell {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(37, 36, 34, 0.65);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .spec-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .spec-value {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       8. TELEMETRY STATS RIBBON (fx-stat)
+       ========================================================================== */
+    .stats-section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(46, 44, 41, 0.25);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .fx-stat {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.15rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .stat-num span {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       9. SECTION HEADERS & LAYOUT SCAFFOLDING
+       ========================================================================== */
+    .section-block {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: -0.032em;
+      line-height: 1.12;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      max-width: 54ch;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    /* ==========================================================================
+       10. IDENTITY & PHILOSOPHY BENTO + INTERACTIVE ARCHITECTURE DIAGRAM
+       ========================================================================== */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+
+    .bio-card {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .bio-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .bio-card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .vision-callout {
+      padding: 18px 20px;
+      border-radius: 11px;
+      background: rgba(37, 36, 34, 0.72);
+      border-left: 3px solid var(--accent);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .vision-callout-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .vision-callout p {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    /* Interactive System Architecture Diagram (SVG + Bezier Data Pulses) */
+    .arch-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .arch-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .arch-header span {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .arch-svg-wrap {
+      background: rgba(37, 36, 34, 0.78);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .arch-node {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .arch-node rect {
+      transition: stroke 0.22s ease, fill 0.22s ease;
+    }
+
+    .arch-node:hover rect,
+    .arch-node.active rect {
+      stroke: var(--accent);
+      fill: #35322e;
+    }
+
+    .arch-readout {
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: rgba(37, 36, 34, 0.65);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      min-height: 62px;
+    }
+
+    .arch-readout strong {
+      color: var(--text-primary);
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      margin-bottom: 3px;
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       11. KINETIC TOOL MARQUEE (fx-logos)
+       ========================================================================== */
+    .marquee-wrapper {
+      margin-top: 28px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: rgba(46, 44, 41, 0.45);
+      padding: 16px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-wrapper::before,
+    .marquee-wrapper::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 64px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .marquee-wrapper::before {
+      left: 0;
+      background: linear-gradient(to right, var(--bg-canvas), transparent);
+    }
+
+    .marquee-wrapper::after {
+      right: 0;
+      background: linear-gradient(to left, var(--bg-canvas), transparent);
+    }
+
+    .fx-logos-track {
+      display: flex;
+      width: max-content;
+      gap: 14px;
+      animation: marqueeScroll 36s linear infinite;
+    }
+
+    .marquee-wrapper:hover .fx-logos-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .logo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      background: rgba(37, 36, 34, 0.85);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .logo-chip svg {
+      width: 16px;
+      height: 16px;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .logo-chip:hover {
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .logo-chip:hover svg {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       12. PROJECTS SHOWCASE & TACTILE FILTER CONTROLS (fx-tabs, fx-search)
+       ========================================================================== */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .fx-tabs {
+      position: relative;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 11px;
+      background: rgba(46, 44, 41, 0.72);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .fx-tab-btn {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .fx-tab-btn.active {
+      color: #1c1917;
+      font-weight: 600;
+    }
+
+    .fx-tab-indicator {
+      position: absolute;
+      z-index: 1;
+      top: 5px;
+      left: 5px;
+      height: calc(100% - 10px);
+      background: var(--accent);
+      border-radius: 8px;
+      transition: transform 0.32s var(--ease-spring), width 0.32s var(--ease-spring);
+      box-shadow: 0 4px 12px rgba(235, 94, 40, 0.4);
+    }
+
+    .fx-search-box {
+      position: relative;
+      min-width: 260px;
+      flex: 0 1 320px;
+    }
+
+    .fx-search-box svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .fx-search-input {
+      width: 100%;
+      padding: 10px 38px 10px 38px;
+      border-radius: 10px;
+      background: rgba(46, 44, 41, 0.75);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .fx-search-input::placeholder {
+      color: rgba(204, 197, 185, 0.55);
+    }
+
+    .fx-search-input:focus {
+      border-color: var(--accent);
+      background: rgba(46, 44, 41, 0.95);
+    }
+
+    .search-slash {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .project-card.featured-wide {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .project-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .project-year-role {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    .project-category-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(37, 36, 34, 0.78);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .project-metrics-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .metric-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(235, 94, 40, 0.11);
+      border: 1px solid rgba(235, 94, 40, 0.28);
+      color: var(--text-primary);
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(37, 36, 34, 0.72);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .project-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: color 0.2s ease;
+    }
+
+    .ext-link:hover {
+      color: var(--accent);
+    }
+
+    .inspect-trigger {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s ease;
+    }
+
+    .project-card:hover .inspect-trigger {
+      color: var(--accent);
+    }
+
+    /* Featured Project Mini Telemetry Blueprint */
+    .civics-blueprint {
+      background: rgba(37, 36, 34, 0.85);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(204, 197, 185, 0.14);
+    }
+
+    .bp-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* ==========================================================================
+       13. EXPERIENCE, LEADERSHIP & EDUCATION TIMELINE
+       ========================================================================== */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .timeline-period {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .timeline-role {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .timeline-org {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .timeline-desc {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .coursework-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    /* ==========================================================================
+       14. TECHNICAL CAPABILITIES, STACK TELEMETRY (fx-bars) & CREDENTIALS
+       ========================================================================== */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .domains-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .domain-card {
+      padding: 20px 22px;
+    }
+
+    .domain-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .domain-title span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+
+    /* Interactive Telemetry Bars (fx-bars) */
+    .telemetry-panel {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .fx-bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .fx-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .fx-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+
+    .fx-bar-head span:first-child {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .fx-bar-head span:last-child {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+    }
+
+    .fx-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(37, 36, 34, 0.88);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .fx-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(235, 94, 40, 0.75), var(--accent));
+      transition: width 1.1s var(--ease-spring);
+    }
+
+    /* Credentials Grid */
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .credential-card {
+      padding: 20px 22px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .cred-badge-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(235, 94, 40, 0.35);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .credential-card h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .credential-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       15. CONTACT DIRECTORY & FOOTER
+       ========================================================================== */
+    .contact-section {
+      padding: 84px 0 56px;
+    }
+
+    .contact-banner {
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .contact-banner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .contact-banner p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+      max-width: 50ch;
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: rgba(37, 36, 34, 0.82);
+      border: 1px solid var(--border-hairline);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .contact-row:hover {
+      border-color: var(--accent);
+      transform: translateX(2px);
+    }
+
+    .contact-row-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-row-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .contact-row-val {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .copy-mini-btn {
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .copy-mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .site-footer {
+      padding: 28px 0 42px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .palette-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 252, 242, 0.25);
+    }
+
+    /* ==========================================================================
+       16. CASE STUDY MODAL & COMMAND PALETTE
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(18, 17, 16, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+      padding: 30px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    /* Command Palette */
+    .cmd-dialog {
+      max-width: 520px;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .cmd-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+    }
+
+    .cmd-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .cmd-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .cmd-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .cmd-option:hover,
+    .cmd-option.selected {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+
+    .cmd-option span:last-child {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 900;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.28s var(--ease-spring), opacity 0.28s ease;
+    }
+
+    .toast-banner.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       17. RESPONSIVE & REDUCED MOTION
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .philosophy-grid,
+      .skills-layout,
+      .contact-banner,
+      .project-card.featured-wide {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card.featured-wide {
+        grid-column: span 1;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+
+      .projects-grid,
+      .credentials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-section {
+        padding: 44px 0 48px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Procedural Topographic & Telemetry Canvas -->
+  <canvas id="topo-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <!-- ======================================================================
+         NAVIGATION HEADER
+         ====================================================================== -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand-mark" aria-label="Miftahul Mahin Home">
+          <span class="monogram-box">MM</span>
+          <span>Miftahul Mahin</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#philosophy">Philosophy</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="cmd-trigger" id="open-cmd-btn" aria-label="Open Command Menu">
+            <span>Quick Menu</span>
+            <span class="kbd-pill">Ctrl K</span>
+          </button>
+          <a href="#contact" class="fx-button fx-button-primary fx-button-sm">Get in Touch</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         01. HERO & ARCHITECTURAL DOSSIER CARD
+         ====================================================================== -->
+    <main id="top">
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Open to Internships &amp; Select Nexbion Projects</span>
+            </div>
+
+            <span class="hero-kicker">Software Engineer // Interactive Web Developer // Nexbion Co-Founder</span>
+
+            <h1 class="hero-title">
+              Engineering fast, zero-dependency web systems with <span class="accent-word">tactile clarity.</span>
+            </h1>
+
+            <p class="hero-lead">
+              I’m <strong>Miftahul Islam Mahin</strong> — building zero-dependency web applications, interactive interfaces, and practical digital tools engineered for speed, clarity, and real-world utility.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#projects" class="fx-button fx-button-primary">
+                <span>Explore 7 Case Studies</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <button type="button" class="fx-button fx-button-secondary" data-copy="miftahulmahin12@gmail.com">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>miftahulmahin12@gmail.com</span>
+              </button>
+              <a href="https://github.com/miftahulmahin12" target="_blank" rel="noopener noreferrer" class="fx-button fx-button-secondary" aria-label="GitHub Profile">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+
+            <div class="hero-meta-strip">
+              <div class="meta-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Dhaka &amp; Ashulia, Bangladesh (UTC+6)</span>
+              </div>
+              <div class="meta-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span class="mono" id="dhaka-clock">16:00:00 BDT</span>
+              </div>
+              <div class="meta-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                <span>Bangla (Native) &bull; English (Fluent)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Architectural Dossier Portrait Card -->
+          <aside class="fx-spotlight dossier-card" aria-label="Identity Dossier">
+            <div class="dossier-top-bar">
+              <span>ID // MM-2003-BD</span>
+              <span>DIU SWE &bull; NEXBION</span>
+            </div>
+
+            <div class="portrait-stage">
+              <span class="portrait-corner-tag">23.8103° N, 90.4125° E</span>
+
+              <!-- Real portrait photo, embedded as a base64 data URI (works offline, no external file) -->
+              <img class="portrait-photo" src="data:image/jpeg;base64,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9RCODXtnBUNRYh5JkbGMfT2lH+SCfNmGmSFjUfQhaMifuJSF1MfSmSNjWfaOuPQ9uD+lfpMkYiHNlSHjSz1Y+nc5HcX9A9GxgNuqQtWNfeEoXSxsbGydUSMWfkoLC3Uo0MuV7AskAFA3Rb/HWr1jVaNUfBUehCVNuiWi6GPVwLQulj0ei1bGxZ844e/QZfePpX6bIINKGTR/l8HHjofTuPBAZwCrQuQxx6LqehvOdRjY9HqZI2bizPhFQ0vrYleLGgf17M2iNKLf5aNlo/Q2JeQjjiZY2h6LqkApjqyRjY2NjZOjAkbFkSuRlA0vrYpMvavr2YCSEqP9vgWE+h641/Z4IrHHMHqPVaobIG70YD6sekE+CfBLsd6HI5EgUkNioXWD6npaPmfXsxINJX/00NTVj6snxFh7MBInzqPRaLRaJL33HAhblEoem2Gw25G4xIxpFgYrhclBcgfU9DSua+lXpPRL2h6EcP8ASYuh9dqf/Uex6MGo+t6LT4roMY9GNaMepjZbsWTWmB9T0fgvr3pWfBo/xODAI2Ho3ejOBCK/MZmBh1HohdGDMnnoMYx6MfQyGPpZn//aAAwDAQACAAMAAAAQ888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMEMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAECD4rcc3O1qCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYQS+35/y8ToxEKMAAAAAAAAAAAAAAAAAAAAAAAAAAAEbUQgmWLzyLoKYWvZQssAAAAAAAAAAAAAAAAAAAAAAAARdNnGhnqSDH4ia6OD7tW88sIAAAAAAAAAAAAAAAAAAAAcaPRPDu+XPfif3vH60Y5G8888sAAAAAAAAAAAAAAAAAAE3WYdN6G9VZ+KZqimq8eL828888sIAAAAAAAAAAAAAAAABKPKtl59D8RL0MZjScdILee88888sIAAAAAAAAAAAAAAASGYFyaXcgZGMt2tVsPDpKPe888888sgAAAAAAAAAAAAAAJGRoLJsnQApemznIQ0ART8c88888888AAAAAAAAAAAAAAzLUNG+rBzXFaQqPiPw8M9v888888888sIAAAAAAAAAAAALK8HvX6nm8sdXUXlgNbruW8888888888oAAAAAAAAAAAAGW7WYGmbUOf8F0L7SEdjJ888888888888AAAAAAAAAAAAQu/OM2T3iTQ47icye7/Mc888888888888AAAAAAAAAAAAA0sh1/RXvUyGFDqohu9A2888888888888AAAAAAAAAAAAAE3IrcS33aRb9SWJbljV8888888888888AAAAAAAAAAAAAOPJeJef1I7AdYNfC70U8888888888888AAAAAAAAAAAAT3IPBZtAaBrXtT3WlyEVW888888888888AAAAAAAAAAAAQPFlImLFQOzfWoxb+fUZU888888888888AAAAAAAAAAAAAnOTxzA9gIws/wBx9NRKAHfPPPPPPPPPPPAAAAAAAAAAAAAFSrZjt4jiT6xCKFovAQ/PPPPPPPPPPPPAAAAAAAAAAAAAAOBMDLuGt37FuQUjYbtPPPPPPPPPPPPPAAAAAAAAAAAAAAELs6uzPbqkjvoH8wZPPPPPPPPPPPPPPAAAAAAAAAAAAAAADNxmAseT/KdIx4/vPPPPPPPPPPPPPPAAAAAAAAAAAAAAAFAZ3A+RojPL0qkfvPPPPPPPPPPPPPPAAAAAAAAAAAAAAAAE5VkOzxEuDPIEfPPPPPPPPPPPPPPPAAAAAAAAAAAAAAAAKZUqE5d7QX5yL/PPPPPPPPPPPPPPPAAAAAAAAAAAAAAAAKJbf2OQ7jNwhHPPPPPPPPPPPPPPPPAAAAAAAAAAAAAAABL+sSqc7I39ae1vPPPPPPPPPPPPPPPAAAAAAAAAAAAAABHaa43zn62XPpBffPPPPPPPPPPPPPPPAAAAAAAAAAAAABEsVlEFA9pZq55aOdPPPPPPPPPPPPPPPAAAAAAAAAAAABGmu3PhVnkubs+gw+Z9PPPPPPPPPPPPPPAAAAAAAAAACDVpm+COncmuer6QM53vntPPPPPPPPPPPPPAAAAAAAACMTB5ulqtNLi6yz9JZBm9qGc1NPPPPPPPPPPPAAAABDFbFLG8ovlo5RJnOirb43jm3rLthpQtdPPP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" alt="Portrait of Miftahul Islam Mahin in a white blazer and navy tie" width="720" height="899" decoding="async" />
+
+              <span class="portrait-handle-tag">@iam_miftahulmahin</span>
+            </div>
+
+            <div class="dossier-specs">
+              <div class="spec-cell">
+                <span class="spec-label">Venture</span>
+                <span class="spec-value">Co-Founder, Nexbion</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-label">Education</span>
+                <span class="spec-value">B.Sc. SWE, DIU (’24)</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-label">Core Focus</span>
+                <span class="spec-value">Zero-Dep Web &amp; UI</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-label">Trajectory</span>
+                <span class="spec-value">AI, Security &amp; Scale</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TELEMETRY METRICS RIBBON (fx-stat)
+           ==================================================================== -->
+      <section class="stats-section" aria-label="Key Engineering Metrics">
+        <div class="container stats-grid">
+          <div class="fx-spotlight fx-stat">
+            <div class="stat-num"><span class="counter" data-target="7">0</span><span>+</span></div>
+            <div class="stat-label">Shipped Software &amp; Hardware Systems</div>
+          </div>
+          <div class="fx-spotlight fx-stat">
+            <div class="stat-num"><span class="counter" data-target="65">0</span><span>+</span></div>
+            <div class="stat-label">CivicsWise Open-Source Commits</div>
+          </div>
+          <div class="fx-spotlight fx-stat">
+            <div class="stat-num"><span class="counter" data-target="5">0</span><span>-Person</span></div>
+            <div class="stat-label">Digital Agency Team at Nexbion</div>
+          </div>
+          <div class="fx-spotlight fx-stat">
+            <div class="stat-num"><span class="counter" data-target="4.92" data-decimals="2">0.00</span><span>/5.0</span></div>
+            <div class="stat-label">HSC Science Academic Standing</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           02. IDENTITY, ENGINEERING PHILOSOPHY & INTERACTIVE ARCHITECTURE
+           ==================================================================== -->
+      <section id="philosophy" class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-index">01 // Identity &amp; Philosophy</span>
+              <h2 class="section-title">Crafted without bloat. Built for reliability.</h2>
+            </div>
+            <p class="section-subtitle">
+              Combining first-principles software engineering with agency-grade interface design and measurable digital growth.
+            </p>
+          </div>
+
+          <div class="philosophy-grid">
+            <article class="fx-spotlight bio-card">
+              <div>
+                <h3>Executive Overview</h3>
+                <p>
+                  I am a Software Engineering undergraduate at <strong>Daffodil International University</strong> (enrolled 2024) and co-founder of <strong>Nexbion</strong>, a five-person digital marketing and web development agency. Driven by a deep commitment to problem-solving and high-craft execution, I specialize in zero-dependency Vanilla HTML5, CSS3, and JavaScript applications paired with motion design, glassmorphic UI systems, and clean utility.
+                </p>
+              </div>
+
+              <div class="vision-callout">
+                <span class="vision-callout-title">Long-Term Systems Trajectory</span>
+                <p>
+                  Advancing toward a career as a systems-minded engineer focused on <strong>Artificial Intelligence</strong>, <strong>Cybersecurity</strong>, and <strong>Scalable Web Architecture</strong>—turning ambitious ideas into reliable, real-world software.
+                </p>
+              </div>
+            </article>
+
+            <!-- Interactive SVG Node-and-Edge System Architecture -->
+            <div class="fx-spotlight arch-card">
+              <div class="arch-header">
+                <span class="mono">SYSTEM TOPOLOGY // INTERACTIVE</span>
+                <span class="mono" style="color: var(--accent);">Click any node</span>
+              </div>
+
+              <div class="arch-svg-wrap">
+                <svg viewBox="0 0 440 215" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive engineering workflow diagram">
+                  <!-- Bezier Paths -->
+                  <path id="edge-1" d="M 118 55 C 165 55, 165 108, 212 108" stroke="rgba(204,197,185,0.28)" stroke-width="1.8" fill="none"/>
+                  <path id="edge-2" d="M 118 160 C 165 160, 165 108, 212 108" stroke="rgba(204,197,185,0.28)" stroke-width="1.8" fill="none"/>
+                  <path id="edge-3" d="M 318 108 C 345 108, 345 55, 368 55" stroke="rgba(204,197,185,0.28)" stroke-width="1.8" fill="none"/>
+                  <path id="edge-4" d="M 318 108 C 345 108, 345 160, 368 160" stroke="rgba(204,197,185,0.28)" stroke-width="1.8" fill="none"/>
+
+                  <!-- Animated Data Pulses -->
+                  <circle r="3.5" fill="#EB5E28">
+                    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 118 55 C 165 55, 165 108, 212 108"/>
+                  </circle>
+                  <circle r="3.5" fill="#EB5E28">
+                    <animateMotion dur="3.1s" repeatCount="indefinite" path="M 118 160 C 165 160, 165 108, 212 108"/>
+                  </circle>
+                  <circle r="3.5" fill="#FFFCF2">
+                    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 318 108 C 345 108, 345 55, 368 55"/>
+                  </circle>
+                  <circle r="3.5" fill="#EB5E28">
+                    <animateMotion dur="2.9s" repeatCount="indefinite" path="M 318 108 C 345 108, 345 160, 368 160"/>
+                  </circle>
+
+                  <!-- Node 1: Interface Layer -->
+                  <g class="arch-node active" data-node="interface">
+                    <rect x="10" y="28" width="108" height="54" rx="9" fill="#252422" stroke="#EB5E28" stroke-width="1.4"/>
+                    <text x="64" y="51" text-anchor="middle" fill="#FFFCF2" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">UI &amp; CANVAS</text>
+                    <text x="64" y="67" text-anchor="middle" fill="#CCC5B9" font-family="JetBrains Mono, monospace" font-size="8.5">HTML5 / CSS3 / 3D</text>
+                  </g>
+
+                  <!-- Node 2: Systems & Data -->
+                  <g class="arch-node" data-node="systems">
+                    <rect x="10" y="133" width="108" height="54" rx="9" fill="#252422" stroke="rgba(204,197,185,0.28)" stroke-width="1.4"/>
+                    <text x="64" y="156" text-anchor="middle" fill="#FFFCF2" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">CORE LOGIC</text>
+                    <text x="64" y="172" text-anchor="middle" fill="#CCC5B9" font-family="JetBrains Mono, monospace" font-size="8.5">JS / Java / C / SQL</text>
+                  </g>
+
+                  <!-- Node 3: Zero-Dep Engine -->
+                  <g class="arch-node" data-node="engine">
+                    <rect x="212" y="76" width="106" height="64" rx="10" fill="#252422" stroke="rgba(204,197,185,0.28)" stroke-width="1.4"/>
+                    <text x="265" y="103" text-anchor="middle" fill="#EB5E28" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">ZERO-DEP</text>
+                    <text x="265" y="120" text-anchor="middle" fill="#FFFCF2" font-family="JetBrains Mono, monospace" font-size="9">ARCHITECTURE</text>
+                  </g>
+
+                  <!-- Node 4: Edge Deploy -->
+                  <g class="arch-node" data-node="deploy">
+                    <rect x="368" y="28" width="64" height="54" rx="9" fill="#252422" stroke="rgba(204,197,185,0.28)" stroke-width="1.4"/>
+                    <text x="400" y="51" text-anchor="middle" fill="#FFFCF2" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">EDGE</text>
+                    <text x="400" y="67" text-anchor="middle" fill="#CCC5B9" font-family="JetBrains Mono, monospace" font-size="8">Vercel/Net</text>
+                  </g>
+
+                  <!-- Node 5: Nexbion Growth -->
+                  <g class="arch-node" data-node="growth">
+                    <rect x="368" y="133" width="64" height="54" rx="9" fill="#252422" stroke="rgba(204,197,185,0.28)" stroke-width="1.4"/>
+                    <text x="400" y="156" text-anchor="middle" fill="#FFFCF2" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">NEXBION</text>
+                    <text x="400" y="172" text-anchor="middle" fill="#CCC5B9" font-family="JetBrains Mono, monospace" font-size="8">SEO &amp; AI</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="arch-readout" id="arch-readout">
+                <strong>UI &amp; CANVAS LAYER</strong>
+                Bespoke frosted glassmorphism, SVG architecture, procedural HTML5 Canvas, and Spline 3D assets crafted with zero framework overhead.
+              </div>
+            </div>
+          </div>
+
+          <!-- Kinetic Tool & Stack Marquee (fx-logos) -->
+          <div class="marquee-wrapper" aria-label="Core Technologies Marquee">
+            <div class="fx-logos-track" id="marquee-track">
+              <!-- Populated cleanly via JS so items clone seamlessly -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           03. FEATURED PROJECTS & TECHNICAL CASE STUDIES
+           ==================================================================== -->
+      <section id="projects" class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-index">02 // Featured Projects &amp; Case Studies</span>
+              <h2 class="section-title">Shipped software, UI systems &amp; hardware builds.</h2>
+            </div>
+            <p class="section-subtitle">
+              Filter by engineering discipline or search across stacks. Select any card to inspect the full technical breakdown.
+            </p>
+          </div>
+
+          <!-- Interactive Filter Tabs (fx-tabs) & Search (fx-search) -->
+          <div class="filter-toolbar">
+            <div class="fx-tabs" role="tablist" aria-label="Project Categories">
+              <div class="fx-tab-indicator" id="tab-indicator"></div>
+              <button type="button" class="fx-tab-btn active" role="tab" aria-selected="true" data-filter="all">All Projects (7)</button>
+              <button type="button" class="fx-tab-btn" role="tab" aria-selected="false" data-filter="web">Web &amp; Civic Tech</button>
+              <button type="button" class="fx-tab-btn" role="tab" aria-selected="false" data-filter="ui">UI &amp; Frontend</button>
+              <button type="button" class="fx-tab-btn" role="tab" aria-selected="false" data-filter="systems">Systems &amp; Hardware</button>
+            </div>
+
+            <div class="fx-search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="project-search" class="fx-search-input" placeholder="Filter by JavaScript, Java, MySQL, C..." aria-label="Search projects" />
+              <span class="search-slash">/</span>
+            </div>
+          </div>
+
+          <!-- Projects Grid -->
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           04. EXPERIENCE, LEADERSHIP & EDUCATION
+           ==================================================================== -->
+      <section id="experience" class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-index">03 // Experience, Leadership &amp; Education</span>
+              <h2 class="section-title">Agency leadership, academic rigor &amp; civic service.</h2>
+            </div>
+            <p class="section-subtitle">
+              From co-founding a five-person digital agency to Software Engineering coursework and Red Crescent public relations leadership.
+            </p>
+          </div>
+
+          <div class="timeline-list">
+            <article class="fx-spotlight timeline-item">
+              <div>
+                <span class="timeline-period">2026 – PRESENT</span>
+                <div class="timeline-role">Co-Founder</div>
+              </div>
+              <div>
+                <h3 class="timeline-org">Nexbion — Digital Marketing &amp; Web Development Agency</h3>
+                <p class="timeline-desc">
+                  Co-founded and operate a 5-person digital agency delivering interactive custom websites, brand systems, and social media management subscriptions for growing businesses.
+                </p>
+              </div>
+            </article>
+
+            <article class="fx-spotlight timeline-item">
+              <div>
+                <span class="timeline-period">2024 – PRESENT</span>
+                <div class="timeline-role">B.Sc. in Software Engineering</div>
+              </div>
+              <div>
+                <h3 class="timeline-org">Daffodil International University (DIU)</h3>
+                <p class="timeline-desc">
+                  Pursuing undergraduate studies in Software Engineering with a strong foundation in algorithms, systems architecture, and relational databases.
+                </p>
+                <div class="coursework-chips">
+                  <span class="tech-tag">Object-Oriented Programming</span>
+                  <span class="tech-tag">Database Systems</span>
+                  <span class="tech-tag">Computer Architecture</span>
+                  <span class="tech-tag">Operating Systems</span>
+                  <span class="tech-tag">Algorithms</span>
+                  <span class="tech-tag">Theory of Computation</span>
+                  <span class="tech-tag">Discrete Mathematics</span>
+                  <span class="tech-tag">Statistics</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="fx-spotlight timeline-item">
+              <div>
+                <span class="timeline-period">2024 – PRESENT</span>
+                <div class="timeline-role">Freelance Web Designer &amp; Analyst</div>
+              </div>
+              <div>
+                <h3 class="timeline-org">Web Design &amp; Digital Growth Consulting</h3>
+                <p class="timeline-desc">
+                  Helped local businesses grow sales and improve site performance through responsive web design, lead generation funnels, and targeted email marketing campaigns.
+                </p>
+              </div>
+            </article>
+
+            <article class="fx-spotlight timeline-item">
+              <div>
+                <span class="timeline-period">2021 – 2023</span>
+                <div class="timeline-role">Volunteer &amp; Public Relations Coordinator</div>
+              </div>
+              <div>
+                <h3 class="timeline-org">Bangladesh Red Crescent Society</h3>
+                <p class="timeline-desc">
+                  Coordinated community service initiatives, public relations communications, and youth event logistics across multi-team humanitarian programs.
+                </p>
+              </div>
+            </article>
+
+            <article class="fx-spotlight timeline-item">
+              <div>
+                <span class="timeline-period">2022 – 2023</span>
+                <div class="timeline-role">Higher Secondary Certificate (HSC) — Science</div>
+              </div>
+              <div>
+                <h3 class="timeline-org">Govt. Ashek Mahmud College</h3>
+                <p class="timeline-desc">
+                  Graduated in the Science group with <strong>GPA 4.92 / 5.00</strong> following Secondary School Certificate (SSC) in Science.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           05. CORE CAPABILITIES, STACK TELEMETRY & CREDENTIALS
+           ==================================================================== -->
+      <section id="capabilities" class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-index">04 // Capabilities &amp; Credentials</span>
+              <h2 class="section-title">Full-spectrum web architecture &amp; verified honors.</h2>
+            </div>
+            <p class="section-subtitle">
+              Structured technical fluency across zero-dependency frontend systems, compiled OOP languages, Linux environments, and AI workflows.
+            </p>
+          </div>
+
+          <div class="skills-layout">
+            <!-- 5 Core Domains -->
+            <div class="domains-grid">
+              <div class="fx-spotlight domain-card">
+                <div class="domain-title">Frontend &amp; Web Architecture <span>01</span></div>
+                <div class="tech-tags">
+                  <span class="tech-tag">Vanilla HTML5</span>
+                  <span class="tech-tag">CSS3</span>
+                  <span class="tech-tag">Modern Responsive Layouts</span>
+                  <span class="tech-tag">Frosted Glassmorphism</span>
+                  <span class="tech-tag">Canvas API</span>
+                  <span class="tech-tag">SVG Architecture</span>
+                  <span class="tech-tag">Local SEO</span>
+                </div>
+              </div>
+
+              <div class="fx-spotlight domain-card">
+                <div class="domain-title">Programming &amp; Databases <span>02</span></div>
+                <div class="tech-tags">
+                  <span class="tech-tag">JavaScript (ES6+)</span>
+                  <span class="tech-tag">Java (OOP)</span>
+                  <span class="tech-tag">C Programming</span>
+                  <span class="tech-tag">MySQL</span>
+                  <span class="tech-tag">Relational Schema Design</span>
+                  <span class="tech-tag">localStorage Persistence</span>
+                </div>
+              </div>
+
+              <div class="fx-spotlight domain-card">
+                <div class="domain-title">Design, 3D &amp; Motion Media <span>03</span></div>
+                <div class="tech-tags">
+                  <span class="tech-tag">Figma</span>
+                  <span class="tech-tag">Draw.io</span>
+                  <span class="tech-tag">Spline 3D</span>
+                  <span class="tech-tag">Remotion Motion Graphics</span>
+                  <span class="tech-tag">Digital Branding</span>
+                  <span class="tech-tag">UI/UX Prototyping</span>
+                </div>
+              </div>
+
+              <div class="fx-spotlight domain-card">
+                <div class="domain-title">Systems, Networking &amp; DevOps <span>04</span></div>
+                <div class="tech-tags">
+                  <span class="tech-tag">Linux (Ubuntu 24.04 LTS / GNOME)</span>
+                  <span class="tech-tag">Git &amp; GitHub</span>
+                  <span class="tech-tag">Vercel</span>
+                  <span class="tech-tag">Netlify</span>
+                  <span class="tech-tag">Cisco Packet Tracer</span>
+                  <span class="tech-tag">IPv4 Subnetting</span>
+                </div>
+              </div>
+
+              <div class="fx-spotlight domain-card">
+                <div class="domain-title">AI &amp; Growth Workflows <span>05</span></div>
+                <div class="tech-tags">
+                  <span class="tech-tag">Prompt Engineering</span>
+                  <span class="tech-tag">AI Image/Video Generation Pipelines</span>
+                  <span class="tech-tag">Google Maps API</span>
+                  <span class="tech-tag">Digital Marketing &amp; Lead Analytics</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Stack Telemetry Bars (fx-bars) -->
+            <aside class="fx-spotlight telemetry-panel" id="telemetry-panel">
+              <div>
+                <span class="section-index" style="margin-bottom: 6px;">Engineering Telemetry</span>
+                <h3 style="font-family: var(--font-display); font-size: 1.3rem; letter-spacing: -0.02em; margin-bottom: 6px;">
+                  Domain Execution Index
+                </h3>
+                <p style="font-size: 0.86rem; color: var(--text-secondary);">
+                  Weighted by shipped production builds, open-source commits, and active agency deliverables.
+                </p>
+              </div>
+
+              <div class="fx-bar-group">
+                <div class="fx-bar-item">
+                  <div class="fx-bar-head">
+                    <span>Zero-Dependency Frontend &amp; UI Systems</span>
+                    <span>96%</span>
+                  </div>
+                  <div class="fx-bar-track"><div class="fx-bar-fill" data-width="96"></div></div>
+                </div>
+
+                <div class="fx-bar-item">
+                  <div class="fx-bar-head">
+                    <span>JavaScript (ES6+), Canvas API &amp; Interactive Web</span>
+                    <span>92%</span>
+                  </div>
+                  <div class="fx-bar-track"><div class="fx-bar-fill" data-width="92"></div></div>
+                </div>
+
+                <div class="fx-bar-item">
+                  <div class="fx-bar-head">
+                    <span>Java OOP, C Systems &amp; MySQL Schemas</span>
+                    <span>86%</span>
+                  </div>
+                  <div class="fx-bar-track"><div class="fx-bar-fill" data-width="86"></div></div>
+                </div>
+
+                <div class="fx-bar-item">
+                  <div class="fx-bar-head">
+                    <span>Figma, Spline 3D &amp; Motion Prototyping</span>
+                    <span>88%</span>
+                  </div>
+                  <div class="fx-bar-track"><div class="fx-bar-fill" data-width="88"></div></div>
+                </div>
+
+                <div class="fx-bar-item">
+                  <div class="fx-bar-head">
+                    <span>Linux (Ubuntu 24.04), Git &amp; Edge Deployment</span>
+                    <span>85%</span>
+                  </div>
+                  <div class="fx-bar-track"><div class="fx-bar-fill" data-width="85"></div></div>
+                </div>
+
+                <div class="fx-bar-item">
+                  <div class="fx-bar-head">
+                    <span>Prompt Engineering &amp; Growth Funnels</span>
+                    <span>90%</span>
+                  </div>
+                  <div class="fx-bar-track"><div class="fx-bar-fill" data-width="90"></div></div>
+                </div>
+              </div>
+
+              <div class="spec-cell" style="margin-top: 4px;">
+                <span class="spec-label">Daily Workstation Environment</span>
+                <span class="spec-value mono" style="font-size: 0.78rem;">Ubuntu 24.04 LTS (GNOME) &bull; Git &bull; Vercel / Netlify</span>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Certifications, Academic Honors & Leadership Credentials -->
+          <div class="credentials-grid">
+            <div class="fx-spotlight credential-card">
+              <div class="cred-badge-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+              </div>
+              <div>
+                <h4>Prompt Engineering Certification</h4>
+                <p>Digital Readiness &amp; Intelligent Systems Ltd — Completed August 2025.</p>
+              </div>
+            </div>
+
+            <div class="fx-spotlight credential-card">
+              <div class="cred-badge-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div>
+                <h4>Higher Secondary Certificate (HSC) — Science</h4>
+                <p>Govt. Ashek Mahmud College — Graduated with GPA 4.92 / 5.00 (2023).</p>
+              </div>
+            </div>
+
+            <div class="fx-spotlight credential-card">
+              <div class="cred-badge-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <div>
+                <h4>IAUP Semi-Annual Meeting 2026</h4>
+                <p>Selected for volunteer interview roster at the International Association of University Presidents meeting in Savar (August 2026).</p>
+              </div>
+            </div>
+
+            <div class="fx-spotlight credential-card">
+              <div class="cred-badge-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </div>
+              <div>
+                <h4>Red Crescent Youth Leadership</h4>
+                <p>Bangladesh Red Crescent Society — Volunteer &amp; Public Relations Coordinator (2021 – 2023).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           06. CONTACT DIRECTORY
+           ==================================================================== -->
+      <section id="contact" class="contact-section">
+        <div class="container">
+          <div class="fx-spotlight contact-banner">
+            <div>
+              <span class="section-index">05 // Direct Contact Directory</span>
+              <h2>Let’s build something fast, clear, and enduring.</h2>
+              <p>
+                Available for software engineering internships, technical collaborations, and custom web &amp; brand builds through <strong>Nexbion</strong>. Copy any endpoint directly or reach out via email or WhatsApp.
+              </p>
+
+              <div class="hero-cta-row" style="margin-bottom: 0;">
+                <a href="mailto:miftahulmahin12@gmail.com" class="fx-button fx-button-primary">
+                  <span>Email Miftahul</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="https://wa.me/8801759306308" target="_blank" rel="noopener noreferrer" class="fx-button fx-button-secondary">
+                  <span>WhatsApp (+88 01759-306308)</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-cards">
+              <div class="contact-row">
+                <a href="mailto:miftahulmahin12@gmail.com" class="contact-row-left">
+                  <span class="contact-row-label">Direct Email</span>
+                  <span class="contact-row-val">miftahulmahin12@gmail.com</span>
+                </a>
+                <button type="button" class="copy-mini-btn" data-copy="miftahulmahin12@gmail.com">Copy</button>
+              </div>
+
+              <div class="contact-row">
+                <a href="https://wa.me/8801759306308" target="_blank" rel="noopener noreferrer" class="contact-row-left">
+                  <span class="contact-row-label">Phone / WhatsApp</span>
+                  <span class="contact-row-val mono">+88 01759-306308</span>
+                </a>
+                <button type="button" class="copy-mini-btn" data-copy="+88 01759-306308">Copy</button>
+              </div>
+
+              <div class="contact-row">
+                <a href="https://github.com/miftahulmahin12" target="_blank" rel="noopener noreferrer" class="contact-row-left">
+                  <span class="contact-row-label">GitHub Profile</span>
+                  <span class="contact-row-val">github.com/miftahulmahin12</span>
+                </a>
+                <a href="https://github.com/miftahulmahin12" target="_blank" rel="noopener noreferrer" class="copy-mini-btn">Open ↗</a>
+              </div>
+
+              <div class="contact-row">
+                <a href="https://miftahulmahin.netlify.app/" target="_blank" rel="noopener noreferrer" class="contact-row-left">
+                  <span class="contact-row-label">Live Domain</span>
+                  <span class="contact-row-val">miftahulmahin.netlify.app</span>
+                </a>
+                <a href="https://miftahulmahin.netlify.app/" target="_blank" rel="noopener noreferrer" class="copy-mini-btn">Open ↗</a>
+              </div>
+
+              <div class="contact-row">
+                <a href="https://fb.com/miftahulmahin" target="_blank" rel="noopener noreferrer" class="contact-row-left">
+                  <span class="contact-row-label">Social &amp; Facebook (@iam_miftahulmahin)</span>
+                  <span class="contact-row-val">fb.com/miftahulmahin</span>
+                </a>
+                <a href="https://fb.com/miftahulmahin" target="_blank" rel="noopener noreferrer" class="copy-mini-btn">Open ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         FOOTER
+         ====================================================================== -->
+    <footer class="container site-footer">
+      <div>
+        <strong style="color: var(--text-primary);">Miftahul Islam Mahin</strong> &mdash; Engineered in Vanilla HTML5, CSS3 &amp; JavaScript. Zero external dependencies.
+      </div>
+      <div class="palette-swatches" title="5-Color Brand System">
+        <span>Palette:</span>
+        <span class="swatch-dot" style="background:#FFFCF2" title="#FFFCF2 Alabaster Cream"></span>
+        <span class="swatch-dot" style="background:#CCC5B9" title="#CCC5B9 Warm Sand"></span>
+        <span class="swatch-dot" style="background:#403D39" title="#403D39 Warm Slate"></span>
+        <span class="swatch-dot" style="background:#252422" title="#252422 Charcoal Ink"></span>
+        <span class="swatch-dot" style="background:#EB5E28" title="#EB5E28 Flame Orange"></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       CASE STUDY DEEP-DIVE MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="close-project-modal" aria-label="Close Case Study">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       COMMAND PALETTE MODAL (Ctrl+K / Cmd+K)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick Command Menu">
+    <div class="modal-dialog cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EB5E28" stroke-width="2.2"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command or jump to section..." autocomplete="off" />
+        <span class="kbd-pill">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Copy Feedback Toast -->
+  <div class="toast-banner" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       MODULAR VANILLA JAVASCRIPT ARCHITECTURE
+       ======================================================================== -->
+  <script>
+    (() => {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. EMBEDDED PORTFOLIO DATA (ZERO EXTERNAL FETCH)
+         ---------------------------------------------------------------------- */
+      const PROJECTS = [
+        {
+          id: "civicswise",
+          featured: true,
+          category: "web",
+          categoryLabel: "Open-Source Web Application",
+          year: "2026",
+          role: "Creator & Maintainer",
+          title: "CivicsWise — U.S. Citizenship Civics Study & Practice Platform",
+          summary:
+            "Engineered an open-source, zero-ad, no-login-wall civics study and interactive practice test platform covering the 2025, 2008, and 65/20 exam tracks with dynamic officeholder tracking and 65+ repository commits.",
+          architecture:
+            "Built with pure semantic HTML5, modular CSS3, and zero-dependency ES6+ JavaScript for sub-second initial loads on Vercel. Supports instant switching across the 2025, 2008, and 65/20 USCIS civics tracks, dynamic federal/state officeholder lookups, and distraction-free study sessions without paywalls or tracking scripts.",
+          metrics: ["65+ Repo Commits", "3 Exam Tracks (2025 / 2008 / 65-20)", "0 Ads & 0 Login Walls"],
+          stack: ["Vanilla HTML5", "CSS3", "JavaScript", "Vercel", "Git/GitHub"],
+          liveUrl: "https://civicswise.vercel.app",
+          repoUrl: "https://github.com/miftahulmahin12/civicswise"
+        },
+        {
+          id: "roadpulse",
+          featured: false,
+          category: "web",
+          categoryLabel: "Academic & Applied Web Systems Project",
+          year: "2026",
+          role: "Co-Developer (3-Member Engineering Team)",
+          title: "RoadPulse — Real-Time Traffic Monitoring & AI Prediction Platform",
+          summary:
+            "Designed and presented a web-based traffic monitoring and congestion prediction platform combining live interactive map routing with relational database-backed traffic analytics.",
+          architecture:
+            "Collaborated in a 3-engineer team to integrate live Google Maps API geospatial routing with normalized MySQL congestion logs and predictive bottleneck scoring.",
+          metrics: ["3-Engineer Team", "Live Map Routing", "MySQL Traffic Analytics"],
+          stack: ["HTML5", "CSS3", "JavaScript", "MySQL", "Google Maps API"],
+          repoUrl: "https://github.com/miftahulmahin12"
+        },
+        {
+          id: "deadlinebd",
+          featured: false,
+          category: "web",
+          categoryLabel: "Zero-Dependency SPA",
+          year: "2026",
+          role: "Solo Developer",
+          title: "DeadlineBD — Student Deadline & Opportunity Tracker",
+          summary:
+            "Built and deployed a fast, zero-dependency single-page deadline and academic opportunity tracker engineered for instant offline-capable client-side persistence via browser localStorage.",
+          architecture:
+            "Architected as a lightweight single-page utility hosted on GitHub Pages with deterministic client-side state serialization in localStorage, zero network latency on filter/sort actions, and offline resilience.",
+          metrics: ["100% Offline-Capable", "0 External Dependencies", "Instant localStorage Sync"],
+          stack: ["Vanilla HTML5", "CSS3", "JavaScript", "localStorage", "GitHub Pages"],
+          repoUrl: "https://github.com/miftahulmahin12"
+        },
+        {
+          id: "portfolio",
+          featured: false,
+          category: "ui",
+          categoryLabel: "Interactive Web Architecture",
+          year: "2026",
+          role: "Designer & Frontend Engineer",
+          title: "Personal Portfolio & Interactive Showcase (miftahulmahin.netlify.app)",
+          summary:
+            "Developed and SEO-optimized a bespoke personal portfolio featuring dark-mode architectural styling, procedural canvas visuals, interactive case-study views, and responsive zero-framework performance.",
+          architecture:
+            "Combines bespoke dark-slate surfaces, Spline 3D and HTML5 Canvas graphics, structured metadata for local SEO, and continuous edge deployment via Netlify.",
+          metrics: ["Zero-Framework Core", "Procedural Canvas & 3D", "Local SEO Tuned"],
+          stack: ["Vanilla HTML5", "CSS3", "JavaScript", "Spline 3D", "Canvas API", "Netlify"],
+          liveUrl: "https://miftahulmahin.netlify.app/"
+        },
+        {
+          id: "unisync",
+          featured: false,
+          category: "ui",
+          categoryLabel: "Frontend Architecture & Brand UI Showcase",
+          year: "2025",
+          role: "Frontend & UI Designer",
+          title: "UniSync — Glassmorphic EdTech Landing Page & Course Catalog",
+          summary:
+            "Crafted a dark-themed, frosted-glassmorphic landing experience and structured course catalog tailored for an EdTech learning brand.",
+          architecture:
+            "Engineered layered translucent surfaces with calibrated backdrop-filter blur, hairline borders, and responsive course catalog filtering in pure HTML5, CSS3, and JavaScript.",
+          metrics: ["Frosted Glass UI", "Course Catalog Grid", "Responsive Design System"],
+          stack: ["Vanilla HTML5", "CSS3", "Modern Glassmorphic UI", "JavaScript"]
+        },
+        {
+          id: "java-oop",
+          featured: false,
+          category: "systems",
+          categoryLabel: "Academic Software Engineering Portfolio",
+          year: "2025 – 2026",
+          role: "Java Developer",
+          title: "Java OOP Systems: Banking Application & Flappy Bird Arcade Clone",
+          summary:
+            "Implemented an object-oriented Banking Application handling account state and transactions alongside a real-time Flappy Bird-style arcade game featuring scoring, procedural obstacles, and collision detection.",
+          architecture:
+            "Applied encapsulation, inheritance, and polymorphism in Java (NetBeans IDE) to build both a stateful ledger transaction engine and a real-time 2D physics/collision game loop.",
+          metrics: ["2 Complete OOP Systems", "Real-Time Collision Loop", "Stateful Ledger Logic"],
+          stack: ["Java", "Object-Oriented Programming (OOP)", "NetBeans IDE"]
+        },
+        {
+          id: "c-embedded",
+          featured: false,
+          category: "systems",
+          categoryLabel: "Systems & Hardware Foundations",
+          year: "2025 – 2026",
+          role: "Systems & Embedded Builder",
+          title: "Student Information Management System & Automated Plant Watering Hardware",
+          summary:
+            "Built a structured C console application supporting add, update, delete, and search operations to replace manual student record workflows, plus a sensor-driven automated irrigation prototype using robotics and moisture sensors.",
+          architecture:
+            "Bridged low-level C data structures and file-backed CRUD operations with physical embedded soil-moisture threshold automation.",
+          metrics: ["Full CRUD Engine in C", "Hardware Moisture Loop", "Embedded Robotics"],
+          stack: ["C Programming", "Data Structures", "Robotics & Embedded Sensors"]
+        }
+      ];
+
+      const MARQUEE_TOOLS = [
+        "Vanilla HTML5", "CSS3 Architecture", "JavaScript (ES6+)", "Canvas API",
+        "SVG Systems", "Java (OOP)", "C Programming", "MySQL", "Figma",
+        "Spline 3D", "Remotion", "Ubuntu 24.04 LTS", "Git & GitHub",
+        "Vercel", "Netlify", "Google Maps API", "Prompt Engineering", "Local SEO"
+      ];
+
+      const ARCH_NOTES = {
+        interface: {
+          title: "UI & CANVAS LAYER",
+          body: "Bespoke frosted glassmorphism, SVG architecture, procedural HTML5 Canvas, and Spline 3D assets crafted with zero framework overhead."
+        },
+        systems: {
+          title: "CORE LOGIC & PERSISTENCE",
+          body: "Deterministic client-side state in ES6+ JavaScript & localStorage, paired with Java OOP, C data structures, and normalized MySQL schemas."
+        },
+        engine: {
+          title: "ZERO-DEPENDENCY ARCHITECTURE",
+          body: "Eliminating bloated runtime bundles for instant Time-to-Interactive, offline capability, and long-term maintainability."
+        },
+        deploy: {
+          title: "EDGE DEPLOYMENT PIPELINE",
+          body: "Version-controlled Git/GitHub workflows deployed globally across Vercel, Netlify, and GitHub Pages."
+        },
+        growth: {
+          title: "NEXBION DIGITAL GROWTH",
+          body: "Technical local SEO, conversion-focused landing funnels, and AI-assisted content & branding systems for real businesses."
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         2. PROCEDURAL TOPOGRAPHIC CONTOUR & TELEMETRY CANVAS
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById("topo-canvas");
+      const ctx = canvas.getContext("2d");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let time = 0;
+      let pointer = { x: -1000, y: -1000, active: false };
+      let animFrameId = null;
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function pseudoHeight(x, y, t) {
+        const nx = x * 0.0026;
+        const ny = y * 0.0026;
+        let v =
+          Math.sin(nx * 1.4 + t * 0.35) * Math.cos(ny * 1.3 - t * 0.25) +
+          0.5 * Math.sin((nx + ny) * 2.1 - t * 0.2) +
+          0.25 * Math.cos(nx * 3.4 - ny * 2.7 + t * 0.4);
+
+        if (pointer.active) {
+          const dx = x - pointer.x;
+          const dy = y - pointer.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 68000) {
+            v += 0.42 * Math.exp(-distSq / 24000);
+          }
+        }
+        return v;
+      }
+
+      function renderTopography() {
+        ctx.clearRect(0, 0, width, height);
+
+        const step = width < 680 ? 34 : 28;
+        const cols = Math.ceil(width / step) + 2;
+        const rows = Math.ceil(height / step) + 2;
+        const grid = new Array(rows);
+
+        for (let r = 0; r < rows; r++) {
+          grid[r] = new Float32Array(cols);
+          for (let c = 0; c < cols; c++) {
+            grid[r][c] = pseudoHeight(c * step, r * step, time);
+          }
+        }
+
+        const levels = [-0.85, -0.45, -0.05, 0.35, 0.75, 1.1];
+
+        levels.forEach((level, idx) => {
+          ctx.beginPath();
+          const isAccentContour = idx === 3 || idx === 5;
+          ctx.strokeStyle = isAccentContour
+            ? "rgba(235, 94, 40, 0.13)"
+            : "rgba(204, 197, 185, 0.075)";
+          ctx.lineWidth = isAccentContour ? 1.1 : 0.85;
+
+          for (let r = 0; r < rows - 1; r++) {
+            for (let c = 0; c < cols - 1; c++) {
+              const x0 = c * step;
+              const y0 = r * step;
+              const v0 = grid[r][c];
+              const v1 = grid[r][c + 1];
+              const v2 = grid[r + 1][c + 1];
+              const v3 = grid[r + 1][c];
+
+              let state = 0;
+              if (v0 > level) state |= 1;
+              if (v1 > level) state |= 2;
+              if (v2 > level) state |= 4;
+              if (v3 > level) state |= 8;
+
+              if (state === 0 || state === 15) continue;
+
+              const interp = (a, b) => (level - a) / (b - a || 0.0001);
+              const top = [x0 + interp(v0, v1) * step, y0];
+              const right = [x0 + step, y0 + interp(v1, v2) * step];
+              const bottom = [x0 + interp(v3, v2) * step, y0 + step];
+              const left = [x0, y0 + interp(v0, v3) * step];
+
+              const seg = (p1, p2) => {
+                ctx.moveTo(p1[0], p1[1]);
+                ctx.lineTo(p2[0], p2[1]);
+              };
+
+              switch (state) {
+                case 1: case 14: seg(left, top); break;
+                case 2: case 13: seg(top, right); break;
+                case 3: case 12: seg(left, right); break;
+                case 4: case 11: seg(right, bottom); break;
+                case 5: seg(left, top); seg(right, bottom); break;
+                case 6: case 9: seg(top, bottom); break;
+                case 7: case 8: seg(left, bottom); break;
+                case 10: seg(top, right); seg(left, bottom); break;
+              }
+            }
+          }
+          ctx.stroke();
+        });
+
+        if (!prefersReducedMotion) {
+          time += 0.014;
+          animFrameId = requestAnimationFrame(renderTopography);
+        }
+      }
+
+      resizeCanvas();
+      renderTopography();
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        if (prefersReducedMotion) renderTopography();
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && animFrameId) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        } else if (!document.hidden && !prefersReducedMotion && !animFrameId) {
+          renderTopography();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         3. CURSOR-TRACKING SPOTLIGHT SURFACES (fx-spotlight)
+         ---------------------------------------------------------------------- */
+      let latestPointerEvent = null;
+      let pointerTicking = false;
+
+      function updateSpotlights() {
+        if (latestPointerEvent) {
+          const { clientX, clientY } = latestPointerEvent;
+          pointer.x = clientX;
+          pointer.y = clientY;
+          pointer.active = true;
+
+          const cards = document.querySelectorAll(".fx-spotlight");
+          for (let i = 0; i < cards.length; i++) {
+            const rect = cards[i].getBoundingClientRect();
+            if (
+              clientX >= rect.left - 120 &&
+              clientX <= rect.right + 120 &&
+              clientY >= rect.top - 120 &&
+              clientY <= rect.bottom + 120
+            ) {
+              cards[i].style.setProperty("--mouse-x", `${clientX - rect.left}px`);
+              cards[i].style.setProperty("--mouse-y", `${clientY - rect.top}px`);
+            }
+          }
+        }
+        pointerTicking = false;
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        latestPointerEvent = e;
+        if (!pointerTicking) {
+          pointerTicking = true;
+          requestAnimationFrame(updateSpotlights);
+        }
+      }, { passive: true });
+
+      /* ----------------------------------------------------------------------
+         4. LIVE DHAKA (UTC+6) TELEMETRY CLOCK
+         ---------------------------------------------------------------------- */
+      const clockEl = document.getElementById("dhaka-clock");
+      function updateDhakaClock() {
+        try {
+          const formatter = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Dhaka",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false
+          });
+          clockEl.textContent = `${formatter.format(new Date())} BDT (UTC+6)`;
+        } catch {
+          clockEl.textContent = "Dhaka, UTC+6";
+        }
+      }
+      updateDhakaClock();
+      setInterval(updateDhakaClock, 1000);
+
+      /* ----------------------------------------------------------------------
+         5. POPULATE KINETIC MARQUEE (fx-logos)
+         ---------------------------------------------------------------------- */
+      const marqueeTrack = document.getElementById("marquee-track");
+      const allMarqueeItems = [...MARQUEE_TOOLS, ...MARQUEE_TOOLS];
+      marqueeTrack.innerHTML = allMarqueeItems
+        .map(
+          (tool) => `
+          <div class="logo-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>${tool}</span>
+          </div>`
+        )
+        .join("");
+
+      /* ----------------------------------------------------------------------
+         6. INTERACTIVE SYSTEM TOPOLOGY DIAGRAM
+         ---------------------------------------------------------------------- */
+      const archNodes = document.querySelectorAll(".arch-node");
+      const archReadout = document.getElementById("arch-readout");
+
+      archNodes.forEach((node) => {
+        node.addEventListener("click", () => {
+          archNodes.forEach((n) => {
+            n.classList.remove("active");
+            n.querySelector("rect").setAttribute("stroke", "rgba(204,197,185,0.28)");
+          });
+          node.classList.add("active");
+          node.querySelector("rect").setAttribute("stroke", "#EB5E28");
+          const key = node.getAttribute("data-node");
+          const info = ARCH_NOTES[key];
+          if (info) {
+            archReadout.innerHTML = `<strong>${info.title}</strong>${info.body}`;
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. RENDER & FILTER PROJECTS (fx-tabs & fx-search)
+         ---------------------------------------------------------------------- */
+      const projectsGrid = document.getElementById("projects-grid");
+      const tabButtons = document.querySelectorAll(".fx-tab-btn");
+      const tabIndicator = document.getElementById("tab-indicator");
+      const searchInput = document.getElementById("project-search");
+
+      let activeCategory = "all";
+      let searchQuery = "";
+
+      function positionTabIndicator(btn) {
+        if (!btn || !tabIndicator) return;
+        tabIndicator.style.width = `${btn.offsetWidth}px`;
+        tabIndicator.style.transform = `translateX(${btn.offsetLeft - 5}px)`;
+      }
+
+      const initialActiveTab = document.querySelector(".fx-tab-btn.active");
+      positionTabIndicator(initialActiveTab);
+      window.addEventListener("resize", () => {
+        positionTabIndicator(document.querySelector(".fx-tab-btn.active"));
+      });
+
+      function renderProjects() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = PROJECTS.filter((p) => {
+          const matchesCat = activeCategory === "all" || p.category === activeCategory;
+          const haystack = `${p.title} ${p.summary} ${p.role} ${p.year} ${p.stack.join(" ")}`.toLowerCase();
+          const matchesSearch = !q || haystack.includes(q);
+          return matchesCat && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          projectsGrid.innerHTML = `
+            <div class="fx-spotlight" style="grid-column: 1 / -1; padding: 36px; text-align: center;">
+              <p style="color: var(--text-secondary); margin-bottom: 14px;">No projects matched "<strong>${searchQuery}</strong>" in this category.</p>
+              <button type="button" class="fx-button fx-button-secondary fx-button-sm" id="reset-filters-btn">Reset Filters</button>
+            </div>
+          `;
+          document.getElementById("reset-filters-btn")?.addEventListener("click", () => {
+            activeCategory = "all";
+            searchQuery = "";
+            searchInput.value = "";
+            tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+            positionTabIndicator(document.querySelector(".fx-tab-btn.active"));
+            renderProjects();
+          });
+          return;
+        }
+
+        projectsGrid.innerHTML = filtered
+          .map((p) => {
+            const isWide = p.featured && activeCategory === "all" && !q;
+            const metricsHtml = p.metrics.map((m) => `<span class="metric-pill">${m}</span>`).join("");
+            const stackHtml = p.stack.map((s) => `<span class="tech-tag">${s}</span>`).join("");
+
+            const linksHtml = `
+              <div class="project-links" onclick="event.stopPropagation()">
+                ${
+                  p.liveUrl
+                    ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="ext-link">Live Demo ↗</a>`
+                    : ""
+                }
+                ${
+                  p.repoUrl
+                    ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="ext-link">Source ↗</a>`
+                    : ""
+                }
+              </div>
+            `;
+
+            const blueprintSide = isWide
+              ? `
+                <div class="civics-blueprint">
+                  <div class="bp-row"><span style="color:var(--text-secondary)">TRACK COVERAGE</span><span style="color:var(--text-primary)">2025 / 2008 / 65-20</span></div>
+                  <div class="bp-row"><span style="color:var(--text-secondary)">OFFICEHOLDERS</span><span style="color:var(--accent)">Dynamic Lookup</span></div>
+                  <div class="bp-row"><span style="color:var(--text-secondary)">COMMIT VELOCITY</span><span style="color:var(--text-primary)">65+ Git Commits</span></div>
+                  <div class="bp-row"><span style="color:var(--text-secondary)">MONETIZATION / WALLS</span><span style="color:var(--text-primary)">Zero Ads / No Login</span></div>
+                  <div class="bp-row"><span style="color:var(--text-secondary)">EDGE HOSTING</span><span style="color:var(--accent)">civicswise.vercel.app</span></div>
+                </div>
+              `
+              : "";
+
+            return `
+              <article class="fx-spotlight project-card ${isWide ? "featured-wide" : ""}" data-project-id="${p.id}" tabindex="0" role="button" aria-label="Inspect case study: ${p.title}">
+                <div>
+                  <div class="project-meta-top">
+                    <span class="project-year-role">${p.year} &bull; ${p.role}</span>
+                    <span class="project-category-badge">${p.categoryLabel}</span>
+                  </div>
+                  <h3 class="project-title">${p.title}</h3>
+                  <p class="project-desc">${p.summary}</p>
+                  <div class="project-metrics-row">${metricsHtml}</div>
+                  <div class="tech-tags" style="margin-bottom: 18px;">${stackHtml}</div>
+                  <div class="project-footer">
+                    ${linksHtml}
+                    <span class="inspect-trigger">Inspect Case Study &rarr;</span>
+                  </div>
+                </div>
+                ${blueprintSide}
+              </article>
+            `;
+          })
+          .join("");
+
+        document.querySelectorAll(".project-card").forEach((card) => {
+          const openHandler = () => openProjectModal(card.dataset.projectId);
+          card.addEventListener("click", openHandler);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openHandler();
+            }
+          });
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabButtons.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          activeCategory = btn.dataset.filter;
+          positionTabIndicator(btn);
+          renderProjects();
+        });
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderProjects();
+      });
+
+      renderProjects();
+
+      /* ----------------------------------------------------------------------
+         8. CASE STUDY MODAL
+         ---------------------------------------------------------------------- */
+      const projectModal = document.getElementById("project-modal");
+      const modalBody = document.getElementById("modal-body");
+      const closeProjectModalBtn = document.getElementById("close-project-modal");
+
+      function openProjectModal(projectId) {
+        const p = PROJECTS.find((item) => item.id === projectId);
+        if (!p) return;
+
+        modalBody.innerHTML = `
+          <span class="section-index" style="margin-bottom: 6px;">${p.year} // ${p.categoryLabel}</span>
+          <h3 id="modal-title" style="font-family: var(--font-display); font-size: 1.65rem; line-height: 1.2; letter-spacing: -0.025em; margin-bottom: 8px; padding-right: 32px;">
+            ${p.title}
+          </h3>
+          <p class="mono" style="font-size: 0.78rem; color: var(--accent); margin-bottom: 18px;">Role: ${p.role}</p>
+
+          <div class="project-metrics-row" style="margin-bottom: 20px;">
+            ${p.metrics.map((m) => `<span class="metric-pill">${m}</span>`).join("")}
+          </div>
+
+          <div style="margin-bottom: 18px;">
+            <h4 class="mono" style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 6px;">Overview</h4>
+            <p style="color: var(--text-primary); font-size: 0.95rem; line-height: 1.65;">${p.summary}</p>
+          </div>
+
+          <div style="margin-bottom: 20px; padding: 16px; border-radius: 10px; background: var(--bg-canvas); border: 1px solid var(--border-hairline);">
+            <h4 class="mono" style="font-size: 0.75rem; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;">Engineering &amp; Architecture Notes</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">${p.architecture}</p>
+          </div>
+
+          <div style="margin-bottom: 24px;">
+            <h4 class="mono" style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px;">Stack &amp; Tooling</h4>
+            <div class="tech-tags">${p.stack.map((s) => `<span class="tech-tag">${s}</span>`).join("")}</div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            ${
+              p.liveUrl
+                ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="fx-button fx-button-primary fx-button-sm">Launch Live Project ↗</a>`
+                : ""
+            }
+            ${
+              p.repoUrl
+                ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="fx-button fx-button-secondary fx-button-sm">View on GitHub ↗</a>`
+                : ""
+            }
+          </div>
+        `;
+
+        projectModal.classList.add("open");
+      }
+
+      function closeProjectModal() {
+        projectModal.classList.remove("open");
+      }
+
+      closeProjectModalBtn.addEventListener("click", closeProjectModal);
+      projectModal.addEventListener("click", (e) => {
+        if (e.target === projectModal) closeProjectModal();
+      });
+
+      /* ----------------------------------------------------------------------
+         9. SCROLL-TRIGGERED COUNTERS (fx-stat) & TELEMETRY BARS (fx-bars)
+         ---------------------------------------------------------------------- */
+      const counters = document.querySelectorAll(".counter");
+      const barFills = document.querySelectorAll(".fx-bar-fill");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            if (entry.target.classList.contains("counter") && !entry.target.dataset.animated) {
+              entry.target.dataset.animated = "true";
+              const target = parseFloat(entry.target.dataset.target);
+              const decimals = parseInt(entry.target.dataset.decimals || "0", 10);
+              const duration = 1200;
+              const start = performance.now();
+
+              function tick(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const val = target * eased;
+                entry.target.textContent = val.toFixed(decimals);
+                if (progress < 1) requestAnimationFrame(tick);
+                else entry.target.textContent = target.toFixed(decimals);
+              }
+              requestAnimationFrame(tick);
+            }
+
+            if (entry.target.classList.contains("fx-bar-fill")) {
+              entry.target.style.width = `${entry.target.dataset.width}%`;
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      counters.forEach((c) => observer.observe(c));
+      barFills.forEach((b) => observer.observe(b));
+
+      /* ----------------------------------------------------------------------
+         10. CLIPBOARD COPY & TOAST FEEDBACK
+         ---------------------------------------------------------------------- */
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2600);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(`Copied: ${text}`);
+          });
+        } else {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+          showToast(`Copied: ${text}`);
+        }
+      }
+
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => copyText(btn.dataset.copy));
+      });
+
+      /* ----------------------------------------------------------------------
+         11. COMMAND PALETTE (Ctrl+K / Cmd+K) & KEYBOARD SHORTCUTS
+         ---------------------------------------------------------------------- */
+      const cmdModal = document.getElementById("cmd-modal");
+      const cmdInput = document.getElementById("cmd-input");
+      const cmdList = document.getElementById("cmd-list");
+      const openCmdBtn = document.getElementById("open-cmd-btn");
+
+      const COMMANDS = [
+        { label: "Jump to Philosophy & Architecture", hint: "#philosophy", action: () => (location.hash = "#philosophy") },
+        { label: "Jump to Featured Projects (7)", hint: "#projects", action: () => (location.hash = "#projects") },
+        { label: "Jump to Experience & Education", hint: "#experience", action: () => (location.hash = "#experience") },
+        { label: "Jump to Capabilities & Credentials", hint: "#capabilities", action: () => (location.hash = "#capabilities") },
+        { label: "Copy Email: miftahulmahin12@gmail.com", hint: "Clipboard", action: () => copyText("miftahulmahin12@gmail.com") },
+        { label: "Copy WhatsApp: +88 01759-306308", hint: "Clipboard", action: () => copyText("+88 01759-306308") },
+        { label: "Open CivicsWise Live App", hint: "External ↗", action: () => window.open("https://civicswise.vercel.app", "_blank", "noopener") },
+        { label: "Open GitHub (@miftahulmahin12)", hint: "External ↗", action: () => window.open("https://github.com/miftahulmahin12", "_blank", "noopener") },
+        { label: "Open Live Portfolio (miftahulmahin.netlify.app)", hint: "External ↗", action: () => window.open("https://miftahulmahin.netlify.app/", "_blank", "noopener") }
+      ];
+
+      function renderCommands(filter = "") {
+        const q = filter.trim().toLowerCase();
+        const matches = COMMANDS.filter((c) => c.label.toLowerCase().includes(q));
+        cmdList.innerHTML = matches
+          .map(
+            (c, idx) => `
+            <button type="button" class="cmd-option ${idx === 0 ? "selected" : ""}" data-cmd-idx="${COMMANDS.indexOf(c)}">
+              <span>${c.label}</span>
+              <span>${c.hint}</span>
+            </button>`
+          )
+          .join("");
+
+        cmdList.querySelectorAll(".cmd-option").forEach((el) => {
+          el.addEventListener("click", () => {
+            const cmd = COMMANDS[parseInt(el.dataset.cmdIdx, 10)];
+            closeCmdModal();
+            if (cmd) cmd.action();
+          });
+        });
+      }
+
+      function openCmdModal() {
+        cmdInput.value = "";
+        renderCommands();
+        cmdModal.classList.add("open");
+        setTimeout(() => cmdInput.focus(), 30);
+      }
+
+      function closeCmdModal() {
+        cmdModal.classList.remove("open");
+      }
+
+      openCmdBtn.addEventListener("click", openCmdModal);
+      cmdModal.addEventListener("click", (e) => {
+        if (e.target === cmdModal) closeCmdModal();
+      });
+      cmdInput.addEventListener("input", (e) => renderCommands(e.target.value));
+      cmdInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const first = cmdList.querySelector(".cmd-option");
+          if (first) first.click();
+        }
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          if (cmdModal.classList.contains("open")) closeCmdModal();
+          else openCmdModal();
+        } else if (e.key === "Escape") {
+          closeProjectModal();
+          closeCmdModal();
+        } else if (
+          e.key === "/" &&
+          document.activeElement.tagName !== "INPUT" &&
+          document.activeElement.tagName !== "TEXTAREA"
+        ) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
